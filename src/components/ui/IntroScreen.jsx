@@ -4,14 +4,14 @@ const JOURNEY = [
   { icon: '✨', label: 'Wonder', desc: 'Discover the mystery' },
   { icon: '📖', label: 'Story', desc: 'Learn through a tale' },
   { icon: '🔬', label: 'Simulate', desc: 'Hands-on activities' },
-  { icon: '🎮', label: 'Play', desc: 'Quiz challenges' },
+  { icon: '🎮', label: 'Practice', desc: 'Quiz challenges' },
   { icon: '🪞', label: 'Reflect', desc: 'Show what you know' },
 ];
 
 export default function IntroScreen({ onStart }) {
   return (
     <div className="intro-screen">
-      <div className="intro-badge">📐 Grade 1 Mathematics</div>
+      <div className="intro-badge">📐 Interactive Geometry Explorer</div>
       <h1 className="intro-title">Rectangles!</h1>
       <p className="intro-desc">
         Discover the shape that is hiding everywhere — in doors, windows, books, and more!

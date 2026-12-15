@@ -1,18 +1,23 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { narrate, stopNarration, sounds } from '../../utils/audio';
 import { reflectNarration, completionNarration, REFLECT_QUESTIONS } from '../../utils/narration';
 import CelebrationOverlay from '../ui/CelebrationOverlay';
 
-export default function ReflectPhase({ onComplete, audioEnabled, playStats }) {
+export default function ReflectPhase({ audioEnabled, playStats }) {
   const [step, setStep] = useState('teach'); // teach | confidence | certificate
   const [teachIdx, setTeachIdx] = useState(0);
   const [teachAnswered, setTeachAnswered] = useState(null);
   const [teachCorrect, setTeachCorrect] = useState(0);
   const [confidence, setConfidence] = useState(null);
+  const timerRef = useRef(null);
 
   useEffect(() => {
     const handle = narrate(reflectNarration(), audioEnabled);
-    return () => { if (handle?.cancel) handle.cancel(); stopNarration(); };
+    return () => {
+      if (handle?.cancel) handle.cancel();
+      stopNarration();
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
   }, [audioEnabled]);
 
   // ─── Teach the Mascot ───
@@ -25,7 +30,7 @@ export default function ReflectPhase({ onComplete, audioEnabled, playStats }) {
     } else {
       sounds.wrong();
     }
-    setTimeout(() => {
+    timerRef.current = setTimeout(() => {
       setTeachAnswered(null);
       if (teachIdx + 1 >= REFLECT_QUESTIONS.length) {
         setStep('confidence');
@@ -39,7 +44,7 @@ export default function ReflectPhase({ onComplete, audioEnabled, playStats }) {
   const handleConfidence = (level) => {
     setConfidence(level);
     sounds.click();
-    setTimeout(() => {
+    timerRef.current = setTimeout(() => {
       setStep('certificate');
       narrate(completionNarration(), audioEnabled);
       sounds.badge();
@@ -49,7 +54,6 @@ export default function ReflectPhase({ onComplete, audioEnabled, playStats }) {
   // ─── Certificate ───
   if (step === 'certificate') {
     const totalXp = playStats?.xp || 0;
-    const totalWorlds = playStats?.worldScores ? Object.keys(playStats.worldScores).length : 0;
     const totalStars = playStats?.worldScores
       ? Object.values(playStats.worldScores).reduce((sum, w) => sum + (w.stars || 0), 0)
       : 0;

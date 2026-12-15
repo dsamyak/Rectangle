@@ -1,30 +1,31 @@
-import { useMemo } from 'react';
-
-const SHAPES = ['▬', '▭', '▯', '▮', '◻', '▢', '⬜', '⬛', '▪', '▫'];
-const COUNT = 20;
+const ITEMS = [
+  '4', '90°', '2', '3', '7', '1', '6', '8', '5', '0', '9', '180°',
+  '▭', '▯', '▢', '4', '90°', '12', '360°', '8', '4', '7', '3', '▭', '90°', '6',
+];
 
 export default function FloatingShapes() {
-  const items = useMemo(() =>
-    Array.from({ length: COUNT }, (_, i) => ({
-      value: SHAPES[Math.floor(Math.random() * SHAPES.length)],
-      left: `${Math.random() * 100}%`,
-      delay: `${Math.random() * 20}s`,
-      duration: `${15 + Math.random() * 15}s`,
-      size: `${2 + Math.random() * 3}rem`,
-    })), []);
-
   return (
-    <div className="floating-numbers">
-      {items.map((n, i) => (
-        <span key={i} className="floating-number" style={{
-          left: n.left,
-          animationDelay: n.delay,
-          animationDuration: n.duration,
-          fontSize: n.size,
-        }}>
-          {n.value}
-        </span>
-      ))}
+    <div className="floating-numbers" aria-hidden="true">
+      {ITEMS.map((value, i) => {
+        const left = `${(i * 37 + 5) % 96}%`;
+        const duration = `${16 + (i % 7) * 2.5}s`;
+        const delay = `-${(i * 2.3) % 20}s`;
+        const size = `${2.2 + (i % 4) * 0.65}rem`;
+        return (
+          <span
+            key={i}
+            className="floating-number"
+            style={{
+              left,
+              animationDelay: delay,
+              animationDuration: duration,
+              fontSize: size,
+            }}
+          >
+            {value}
+          </span>
+        );
+      })}
     </div>
   );
 }

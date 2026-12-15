@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { narrate, stopNarration, preloadNarration, say, emphasize } from '../../utils/audio';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { narrate, stopNarration, say, emphasize } from '../../utils/audio';
 import { STORY_SLIDES } from '../../utils/narration';
 
 function StoryIllustration({ slideIndex }) {
@@ -21,6 +21,11 @@ export default function StoryPhase({ onComplete, audioEnabled }) {
   const [textRevealed, setTextRevealed] = useState(false);
   const [highlightVisible, setHighlightVisible] = useState(false);
   const [flipping, setFlipping] = useState(false);
+  const flipTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => { if (flipTimerRef.current) clearTimeout(flipTimerRef.current); };
+  }, []);
 
   const slide = STORY_SLIDES[currentSlide];
   const totalSlides = STORY_SLIDES.length;
@@ -49,7 +54,7 @@ export default function StoryPhase({ onComplete, audioEnabled }) {
   const goToSlide = useCallback((idx) => {
     if (idx === currentSlide || flipping) return;
     setFlipping(true);
-    setTimeout(() => {
+    flipTimerRef.current = setTimeout(() => {
       setCurrentSlide(idx);
       setFlipping(false);
     }, 200);
@@ -93,8 +98,8 @@ export default function StoryPhase({ onComplete, audioEnabled }) {
 
           {/* Mascot */}
           <div className="story-mascot">
-            <div className="mascot" style={{ width: 48, height: 48, fontSize: '1.4rem' }}>🤖</div>
-            <div className="speech-bubble" style={{ fontSize: '0.85rem' }}>{slide.mascot}</div>
+            <div className="mascot" style={{ width: 52, height: 52, fontSize: '1.5rem', flexShrink: 0 }}>🤖</div>
+            <div className="speech-bubble" style={{ fontSize: '1rem', lineHeight: 1.45, maxWidth: 340 }}>{slide.mascot}</div>
           </div>
         </div>
       </div>
