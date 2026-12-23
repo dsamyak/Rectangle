@@ -48,23 +48,57 @@ const phrases = [
   { text: "4 sides • 4 corners • Opposite sides equal", style: 'emphasis' },
 
   // SIMULATE
-  { text: "Tap four dots on the grid to make a rectangle!", style: 'instruction' },
-  { text: "Remember — a rectangle has 4 sides and 4 corners.", style: 'thinking' },
-  { text: "Try to make the opposite sides equal!", style: 'cheer' },
-  
-  { text: "Can you spot all the rectangles among these shapes?", style: 'question' },
-  { text: "Tap on each shape that is a rectangle!", style: 'instruction' },
-  { text: "Great job finding the rectangles!", style: 'cheer' },
-  
-  { text: "Let us test what you know about rectangles!", style: 'question' },
-  { text: "Fill in the missing number.", style: 'instruction' },
-  { text: "You really know your rectangles!", style: 'cheer' },
+  { text: "Use the blueprint grid to design Sarah and Mike's Art Day frames and posters!", style: 'instruction' },
+  { text: "Remember — a rectangle has 4 right-angle corners of 90 degrees and equal opposite sides.", style: 'thinking' },
+  { text: "Check the live perimeter and area readouts as you place your four corner pins!", style: 'encouragement' },
 
-  // PLAY
-  { text: "Amazing! That is correct!", style: 'cheer' },
+  { text: "Can you spot all the real-world rectangles in Sarah and Mike's Art Day classroom?", style: 'question' },
+  { text: "Tap on each rectangular object in the scene, and watch out for circles or triangles!", style: 'instruction' },
+  { text: "Great eye! Real-world rectangles always have four 90-degree corners and equal opposite sides!", style: 'encouragement' },
+
+  { text: "Welcome to the Framing Lab! Help Mike and Sarah verify their Art Day measurements.", style: 'question' },
+  { text: "Solve for missing sides, square the wobbly window to 90 degrees, and check the banner area!", style: 'instruction' },
+  { text: "You really know your rectangle geometry!", style: 'encouragement' },
+
+  // PLAY / PRACTICE
+  { text: "Amazing! That is correct!", style: 'encouragement' },
   { text: "Hmm, let us look at that again!", style: 'thinking' },
   { text: "Level complete! You are doing so well!", style: 'celebration' },
   { text: "What a streak! You are on fire!", style: 'celebration' },
+
+  // PRACTICE QUESTIONS (all 32 possible questions from questionBank.js)
+  { text: "How many sides does a rectangle have?", style: 'question' },
+  { text: "How many sides does a square have?", style: 'question' },
+  { text: "How many sides does a rhombus have?", style: 'question' },
+  { text: "How many corners does a rectangle have?", style: 'question' },
+  { text: "\"A rectangle has 4 sides.\" — True or False?", style: 'question' },
+  { text: "\"A rectangle has 3 corners.\" — True or False?", style: 'question' },
+  { text: "\"Opposite sides of a rectangle are the same length.\" — True or False?", style: 'question' },
+  { text: "\"A rectangle has 5 sides.\" — True or False?", style: 'question' },
+  { text: "\"A circle is a rectangle.\" — True or False?", style: 'question' },
+  { text: "\"A door is shaped like a rectangle.\" — True or False?", style: 'question' },
+  { text: "\"A rectangle must always be wider than tall.\" — True or False?", style: 'question' },
+  { text: "\"A triangle has the same number of sides as a rectangle.\" — True or False?", style: 'question' },
+  { text: "\"A notebook is shaped like a rectangle.\" — True or False?", style: 'question' },
+  { text: "\"All sides of a rectangle are the same length.\" — True or False?", style: 'question' },
+  { text: "Which of these is shaped like a rectangle?", style: 'question' },
+  { text: "A rectangle has ___ sides.", style: 'question' },
+  { text: "A rectangle has ___ corners.", style: 'question' },
+  { text: "Which shape is NOT a rectangle?", style: 'question' },
+  { text: "Which of these shapes is a rectangle?", style: 'question' },
+  { text: "What is the difference between a rectangle and a square?", style: 'question' },
+  { text: "A square is a special kind of rectangle. True or False?", style: 'question' },
+  { text: "How are a rectangle and a square alike?", style: 'question' },
+  { text: "Is a door shaped like a rectangle?", style: 'question' },
+  { text: "Is a window shaped like a rectangle?", style: 'question' },
+  { text: "Is a book shaped like a rectangle?", style: 'question' },
+  { text: "Is a notebook shaped like a rectangle?", style: 'question' },
+  { text: "Is a picture frame shaped like a rectangle?", style: 'question' },
+  { text: "Is a phone screen shaped like a rectangle?", style: 'question' },
+  { text: "Is a whiteboard shaped like a rectangle?", style: 'question' },
+  { text: "Is a TV screen shaped like a rectangle?", style: 'question' },
+  { text: "Is a laptop shaped like a rectangle?", style: 'question' },
+  { text: "Is a tablet shaped like a rectangle?", style: 'question' },
 
   // REFLECT
   { text: "You found so many rectangles today!", style: 'question' },
@@ -99,7 +133,7 @@ async function generate() {
         body: JSON.stringify({
           text,
           model_id: MODEL,
-          voice_settings: VOICE_SETTINGS[style],
+          voice_settings: VOICE_SETTINGS[style] || VOICE_SETTINGS.statement,
         }),
       }
     );

@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 
 // Inline shape rendering for shape-type questions
 function ShapeVisual({ shapeType, size = 60 }) {

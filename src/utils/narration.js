@@ -66,19 +66,19 @@ export const STORY_SLIDES = [
 export function simulateNarration(stationId) {
   const scripts = {
     builder: [
-      instruct("Tap four dots on the grid to make a rectangle!"),
-      think("Remember — a rectangle has 4 sides and 4 corners."),
-      cheer("Try to make the opposite sides equal!"),
+      instruct("Use the blueprint grid to design Sarah and Mike's Art Day frames and posters!"),
+      think("Remember — a rectangle has 4 right-angle corners of 90 degrees and equal opposite sides."),
+      cheer("Check the live perimeter and area readouts as you place your four corner pins!"),
     ],
     spotter: [
-      ask("Can you spot all the rectangles among these shapes?"),
-      instruct("Tap on each shape that is a rectangle!"),
-      cheer("Great job finding the rectangles!"),
+      ask("Can you spot all the real-world rectangles in Sarah and Mike's Art Day classroom?"),
+      instruct("Tap on each rectangular object in the scene, and watch out for circles or triangles!"),
+      cheer("Great eye! Real-world rectangles always have four 90-degree corners and equal opposite sides!"),
     ],
     properties: [
-      ask("Let us test what you know about rectangles!"),
-      instruct("Fill in the missing number."),
-      cheer("You really know your rectangles!"),
+      ask("Welcome to the Framing Lab! Help Mike and Sarah verify their Art Day measurements."),
+      instruct("Solve for missing sides, square the wobbly window to 90 degrees, and check the banner area!"),
+      cheer("You really know your rectangle geometry!"),
     ],
   };
   return scripts[stationId] || [];

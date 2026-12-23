@@ -1,4 +1,5 @@
 import React, { useState, useCallback } from 'react';
+import { stopNarration } from './utils/audio';
 import FloatingShapes from './components/ui/FloatingShapes';
 import IntroScreen from './components/ui/IntroScreen';
 import WonderPhase from './components/phases/WonderPhase';
@@ -8,7 +9,7 @@ import PlayPhase from './components/phases/PlayPhase';
 import ReflectPhase from './components/phases/ReflectPhase';
 
 const PHASES = ['wonder', 'story', 'simulate', 'play', 'reflect'];
-const PHASE_LABELS = { wonder: 'Wonder', story: 'Story', simulate: 'Simulate', play: 'Play', reflect: 'Reflect' };
+const PHASE_LABELS = { wonder: 'Wonder', story: 'Story', simulate: 'Simulate', play: 'Practice', reflect: 'Reflect' };
 const PHASE_ICONS = { wonder: '✨', story: '📖', simulate: '🔬', play: '🎮', reflect: '🪞' };
 
 export default function App() {
@@ -30,9 +31,16 @@ export default function App() {
   }, [currentPhase]);
 
   const goHome = () => {
+    stopNarration();
     setStarted(false);
     setCurrentPhase('wonder');
     setPlayStats(null);
+  };
+
+  const handlePhaseSelect = (phase) => {
+    if (phase === currentPhase) return;
+    stopNarration();
+    setCurrentPhase(phase);
   };
 
   // ─── Intro Screen ───
@@ -52,15 +60,6 @@ export default function App() {
     <>
       <FloatingShapes />
 
-      {/* Audio toggle */}
-      <button
-        className="audio-toggle-btn"
-        onClick={() => setAudioEnabled(a => !a)}
-        title={audioEnabled ? 'Mute' : 'Unmute'}
-      >
-        {audioEnabled ? '🔊' : '🔇'}
-      </button>
-
       {/* Home button */}
       <button className="home-btn" onClick={goHome}>
         🏠 Home
@@ -77,18 +76,36 @@ export default function App() {
 
           return (
             <React.Fragment key={phase}>
-              <div className={`journey-step ${statusClass}`}>
+              <button
+                type="button"
+                className={`journey-step ${statusClass}`}
+                onClick={() => handlePhaseSelect(phase)}
+                title={`Go to ${PHASE_LABELS[phase]}`}
+              >
                 <div className="journey-step-dot">
                   {isCompleted ? '✓' : PHASE_ICONS[phase]}
                 </div>
                 <span className="journey-step-label">{PHASE_LABELS[phase]}</span>
-              </div>
+              </button>
               {idx < PHASES.length - 1 && (
                 <div className={`journey-connector ${isCompleted ? 'filled' : ''}`} />
               )}
             </React.Fragment>
           );
         })}
+
+        <div className="journey-divider" />
+
+        {/* Audio toggle */}
+        <button
+          type="button"
+          className="audio-toggle-btn"
+          onClick={() => setAudioEnabled(a => !a)}
+          title={audioEnabled ? 'Mute' : 'Unmute'}
+          aria-label={audioEnabled ? 'Mute audio' : 'Unmute audio'}
+        >
+          {audioEnabled ? '🔊' : '🔇'}
+        </button>
       </div>
 
       {/* Phase content */}

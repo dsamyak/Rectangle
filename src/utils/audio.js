@@ -101,8 +101,7 @@ export function speak(text, enabled = true, style = 'statement') {
       currentAudio.onerror = () => { isSpeaking = false; resolve(); };
       await currentAudio.play();
       return;
-    } catch (error) {
-      console.warn("Audio playback failed:", error);
+    } catch {
       isSpeaking = false;
       resolve();
     }
